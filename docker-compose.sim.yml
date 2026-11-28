@@ -1,0 +1,6 @@
+# Override: simulated rig, no serial device needed.
+services:
+  app:
+    environment:
+      SIM: "1"
+    devices: !reset []

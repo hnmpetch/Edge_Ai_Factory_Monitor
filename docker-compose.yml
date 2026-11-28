@@ -1,0 +1,25 @@
+# Real rig:   npm run docker:up
+# Simulated:  npm run docker:sim
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      SERIAL_PORT: /dev/ttyUSB0
+      BAUD: ${BAUD:-115200}
+    # Host serial device -> fixed path inside the container. Only one process may own it,
+    # so close the original console and any serial monitor first.
+    devices:
+      - ${SERIAL_DEVICE:-/dev/ttyUSB0}:/dev/ttyUSB0
+    expose:
+      - "8090"
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
