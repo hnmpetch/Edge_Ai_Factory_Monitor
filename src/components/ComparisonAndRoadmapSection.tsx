@@ -174,7 +174,7 @@ export const ComparisonAndRoadmapSection: React.FC<ComparisonAndRoadmapSectionPr
             </p>
           )}
           <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-            {language === 'th' ? 'เครื่องจักร เฟิร์มแวร์ และไลบรารีควบคุมโดย ' : 'Machine, firmware and control library by '}
+            {language === 'th' ? 'ตัวเครื่อง เฟิร์มแวร์ และไลบรารีควบคุม สร้างโดย ' : 'Machine, firmware and control library by '}
             <a
               href="https://github.com/fxprime/mocking_machine"
               target="_blank"
