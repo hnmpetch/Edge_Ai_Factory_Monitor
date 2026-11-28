@@ -11,7 +11,7 @@ interface MotorRig3DProps {
   desiredVelocityRadS: number;
   rotorPositionDeg: number;
   rotorLoads: RotorLoadEntry[];
-  bearingCondition: 'good' | 'broken';
+  bearingCondition?: 'good' | 'broken';
   runState: RunState;
   isDetached: boolean;
   isDark: boolean;
@@ -335,7 +335,7 @@ export const MotorRig3D: React.FC<MotorRig3DProps> = ({
   desiredVelocityRadS,
   rotorPositionDeg,
   rotorLoads,
-  bearingCondition,
+  bearingCondition = 'good',
   runState,
   isDetached,
   isDark,

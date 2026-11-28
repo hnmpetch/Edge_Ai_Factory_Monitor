@@ -245,12 +245,11 @@ export class Machine extends EventEmitter<{
     }
   }
 
-  // Read-only rotor load / bearing metadata. Never fatal: older firmware may not answer.
+  // Read-only rotor load metadata. Never fatal: older firmware may not answer.
   async #readRig(client: MockingMachineClient): Promise<void> {
     try {
       const load = await client.getLoadConfiguration();
-      const bearing = await client.getBearingConfiguration();
-      this.rig = {settingId: load.settingId, loads: load.loads, brokenBearing: bearing.brokenBearing};
+      this.rig = {settingId: load.settingId, loads: load.loads};
       this.emit('rig', this.rig);
     } catch (error) {
       this.emit('log', `rig configuration unavailable: ${error instanceof Error ? error.message : String(error)}`);

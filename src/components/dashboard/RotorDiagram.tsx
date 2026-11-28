@@ -7,9 +7,6 @@ interface RotorDiagramProps {
   rotorPositionDeg: number;
   selectedSlotId: number;
   onSelectSlot: (slotId: number) => void;
-  bearingCondition: 'good' | 'broken';
-  onToggleBearing: () => void;
-  canEdit: boolean;
   language: Language;
 }
 
@@ -18,9 +15,6 @@ export const RotorDiagram: React.FC<RotorDiagramProps> = ({
   rotorPositionDeg,
   selectedSlotId,
   onSelectSlot,
-  bearingCondition,
-  onToggleBearing,
-  canEdit,
   language,
 }) => {
   const cx = 120;
@@ -142,91 +136,11 @@ export const RotorDiagram: React.FC<RotorDiagramProps> = ({
         })}
       </svg>
 
-      {/* Inline Bearing Condition SVG + Labelled Toggle */}
       <div className="flex flex-col items-center sm:items-start gap-3">
-        <button
-          type="button"
-          onClick={onToggleBearing}
-          disabled={!canEdit}
-          aria-pressed={bearingCondition === 'broken'}
-          className={`p-3.5 rounded-xl border transition-colors text-left flex items-center gap-3.5 ${
-            canEdit ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'
-          } ${
-            bearingCondition === 'broken'
-              ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-400 dark:border-amber-700'
-              : 'bg-[#F8FAFC] dark:bg-[#0F172A] border-[#CBD5E1] dark:border-[#334155] hover:border-[#0891B2]'
-          }`}
-        >
-          <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" aria-hidden="true">
-            <circle
-              cx="24"
-              cy="24"
-              r="20"
-              fill="none"
-              className={
-                bearingCondition === 'broken'
-                  ? 'stroke-amber-600 dark:stroke-amber-400'
-                  : 'stroke-[#0891B2] dark:stroke-[#22D3EE]'
-              }
-              strokeWidth="3"
-            />
-            <circle
-              cx="24"
-              cy="24"
-              r="9"
-              fill="none"
-              className="stroke-[#475569] dark:stroke-[#94A3B8]"
-              strokeWidth="2.5"
-            />
-            {[0, 60, 120, 180, 240, 300].map((deg) => {
-              const rad = (deg * Math.PI) / 180;
-              const bx = 24 + Math.cos(rad) * 14.5;
-              const by = 24 + Math.sin(rad) * 14.5;
-              return (
-                <circle
-                  key={deg}
-                  cx={bx}
-                  cy={by}
-                  r={bearingCondition === 'broken' && deg === 120 ? 1.5 : 2.6}
-                  className={
-                    bearingCondition === 'broken' && deg === 120
-                      ? 'fill-rose-600'
-                      : 'fill-[#475569] dark:fill-[#CBD5E1]'
-                  }
-                />
-              );
-            })}
-            {bearingCondition === 'broken' && (
-              <path d="M10 10 L38 38" className="stroke-rose-600" strokeWidth="2.5" strokeLinecap="round" />
-            )}
-          </svg>
-
-          <div>
-            <div className="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
-              {language === 'th' ? 'สภาพตลับลูกปืน (อ่านจากเครื่องจักร)' : 'Bearing Condition (read from machine)'}
-            </div>
-            <div
-              className={`text-sm font-bold ${
-                bearingCondition === 'broken'
-                  ? 'text-amber-700 dark:text-amber-400'
-                  : 'text-emerald-700 dark:text-emerald-400'
-              }`}
-            >
-              {bearingCondition === 'broken'
-                ? language === 'th'
-                  ? '✖ ตลับลูกปืนชำรุด (Broken Bearing)'
-                  : '✖ Broken Bearing (Fault Signature)'
-                : language === 'th'
-                ? '● ตลับลูกปืนสมบูรณ์ (Good Bearing)'
-                : '● Good Bearing (Nominal)'}
-            </div>
-          </div>
-        </button>
-
         <p className="text-xs text-[#475569] dark:text-[#94A3B8] max-w-xs leading-relaxed">
           {language === 'th'
-            ? 'ช่อง 0–11 บนจานโรเตอร์แสดงน้ำหนักไม่สมดุล (ระดับ 1–10) ที่ตั้งไว้บนเครื่องจักร'
-            : 'Slots 0–11 (30° steps) show the imbalance strength (1–10) configured on the machine.'}
+            ? 'ช่อง 0 ถึง 11 บนจานโรเตอร์ แสดงระดับน้ำหนักไม่สมดุล (1 ถึง 10) ที่ตั้งไว้บนเครื่อง'
+            : 'Slots 0 to 11, in 30° steps, show the imbalance strength (1 to 10) set on the machine.'}
         </p>
       </div>
     </div>

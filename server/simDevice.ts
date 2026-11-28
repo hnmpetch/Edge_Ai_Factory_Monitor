@@ -164,9 +164,6 @@ export function createSimTransport(options: SimOptions = {}): Transport {
         send(MessageId.LOAD_CONFIGURATION, payload, sequence);
         break;
       }
-      case MessageId.GET_BEARING_CONFIGURATION:
-        send(MessageId.BEARING_CONFIGURATION, Uint8Array.of(1, 0), sequence);
-        break;
       case MessageId.START_STREAM:
         ack(messageId, sequence);
         if (!telemetryTimer) telemetryTimer = setInterval(telemetry, 1000 / streamRateHz);

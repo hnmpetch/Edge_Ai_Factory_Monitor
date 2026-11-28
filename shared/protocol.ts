@@ -52,7 +52,6 @@ export interface RigInfo {
   settingId: number;
   /** Rotor load slots (read-only here: editing is out of scope). */
   loads: Array<{slotId: number; positionDeg: number; strength: number}>;
-  brokenBearing: boolean;
 }
 
 export type Role = 'controller' | 'waiting' | 'idle';

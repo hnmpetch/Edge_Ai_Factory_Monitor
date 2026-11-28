@@ -510,7 +510,7 @@ export default function App() {
 
           {/* PrimeVue Sakai-Styled Workspace Content */}
           <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
-            <CapabilitiesSection telemetryMode={telemetryMode} language={language} />
+            <CapabilitiesSection language={language} />
             <ArchitectureSection language={language} />
             <ComparisonAndRoadmapSection
               language={language}

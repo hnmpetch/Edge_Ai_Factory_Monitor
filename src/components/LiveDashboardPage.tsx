@@ -57,16 +57,16 @@ function formatSignedReadout(value: number, decimals: number): string {
 
 const DETACH_REASON_TEXT: Record<string, { en: string; th: string }> = {
   timeout: {
-    en: '5-minute control session expired. The machine was stopped.',
-    th: 'ครบเวลาควบคุม 5 นาที ระบบสั่งหยุดเครื่องแล้ว',
+    en: 'Your 5 minutes ran out. The machine was stopped.',
+    th: 'หมดเวลาควบคุม 5 นาทีแล้ว ระบบหยุดเครื่องให้แล้ว',
   },
   detach: {
     en: 'You released control. The machine was stopped.',
-    th: 'คุณปล่อยการควบคุมแล้ว ระบบสั่งหยุดเครื่องแล้ว',
+    th: 'คุณปล่อยการควบคุมแล้ว เครื่องหยุดทำงานแล้ว',
   },
   'connection-lost': {
     en: 'Your connection dropped. The machine was stopped.',
-    th: 'การเชื่อมต่อขาดหาย ระบบสั่งหยุดเครื่องแล้ว',
+    th: 'การเชื่อมต่อหลุด ระบบหยุดเครื่องให้แล้ว',
   },
 };
 
@@ -130,7 +130,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
         'Arming permits motor power output through the VNH2SP30 H-bridge driver. Verify that the safety guard is secured, rotor clearance is clear, and the physical E-stop is within reach.',
         'การ ARM จะอนุญาตให้วงจรขับกำลัง VNH2SP30 จ่ายไฟเข้าสู่มอเตอร์ได้ กรุณาตรวจสอบว่าฝาครอบนิรภัยปิดสนิทและปุ่มหยุดฉุกเฉินพร้อมใช้งาน'
       ),
-      confirmLabel: t('Confirm ARM', 'ยืนยัน ARM เครื่องจักร'),
+      confirmLabel: t('Confirm ARM', 'ยืนยัน ARM'),
       onConfirm: () => {
         void report(session.arm());
         setConfirmDialog(null);
@@ -144,9 +144,9 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
       title: t('Confirm Motion Execution', 'ยืนยันการสั่งหมุนมอเตอร์'),
       body: t(
         `About to run profile "${activeProfile.name}". Confirm the enclosure is closed and the rotor load setup is secured.`,
-        `กำลังจะเริ่มโปรไฟล์ "${activeProfile.name}" โปรดตรวจสอบความปลอดภัยรอบแท่นทดสอบ`
+        `กำลังจะรันโปรไฟล์ "${activeProfile.name}" เช็กว่าฝาครอบปิดแล้ว และไม่มีอะไรขวางรอบแท่นทดสอบ`
       ),
-      confirmLabel: t('Start Run', 'เริ่มทำงาน (Start Run)'),
+      confirmLabel: t('Start Run', 'เริ่มรัน'),
       onConfirm: () => {
         void report(session.run());
         setConfirmDialog(null);
@@ -207,7 +207,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                   </h1>
                   <p className="text-xs font-mono text-[#475569] dark:text-[#94A3B8]">
                     {session.link !== 'open'
-                      ? t('Host server unreachable', 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้')
+                      ? t('Host server unreachable', 'ติดต่อเซิร์ฟเวอร์ไม่ได้')
                       : `${machine?.simulated ? 'SIMULATED rig' : 'Rig'} · ${machine?.status ?? 'connecting'} · ${
                           machine?.baud ?? '-'
                         } baud · ${session.telemetryHz} Hz`}
@@ -234,7 +234,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                   />
                   <div className="min-w-[116px]">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]">
-                      <span>{t('You control · 5-min', 'คุณควบคุมอยู่')}</span>
+                      <span>{t('You control', 'คุณควบคุมอยู่')}</span>
                       <span
                         className={`font-mono tabular-nums font-bold ${
                           timerWarning ? 'text-amber-700 dark:text-amber-400' : 'text-[#0F172A] dark:text-[#F8FAFC]'
@@ -319,7 +319,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold shadow-sm ring-2 ring-rose-300/60 dark:ring-rose-900 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Square className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>{t('STOP & DISARM', 'หยุด & DISARM ทันที')}</span>
+                <span>{t('STOP & DISARM', 'หยุดทันที (STOP)')}</span>
               </button>
             </div>
           </div>
@@ -359,7 +359,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
             <p className="text-sm text-[#0F172A] dark:text-[#F1F5F9]">
               {t(
                 'Cannot reach the host server. Retrying every 2 seconds. If you were controlling the machine it has been stopped.',
-                'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กำลังลองใหม่ทุก 2 วินาที หากคุณกำลังควบคุมเครื่องอยู่ ระบบได้สั่งหยุดเครื่องแล้ว'
+                'ติดต่อเซิร์ฟเวอร์ไม่ได้ กำลังลองใหม่ทุก 2 วินาที ถ้าคุณกำลังควบคุมเครื่องอยู่ ระบบหยุดเครื่องให้แล้ว'
               )}
             </p>
           </section>
@@ -371,7 +371,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
             <div className="text-sm">
               <div className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                 {machine.status === 'baud-mismatch'
-                  ? t('Baud mismatch or port busy', 'Baud ไม่ตรงหรือพอร์ตถูกใช้งานอยู่')
+                  ? t('Baud mismatch or port busy', 'Baud ไม่ตรง หรือมีโปรแกรมอื่นใช้พอร์ตอยู่')
                   : t(`Machine ${machine.status}`, `เครื่องจักร: ${machine.status}`)}
               </div>
               <p className="text-[#475569] dark:text-[#94A3B8]">{machine.detail}</p>
@@ -383,12 +383,12 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
         {session.isWaiting && (
           <section className="sakai-card p-5 space-y-1">
             <h2 className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-              {t('Another operator is controlling the machine', 'มีผู้ควบคุมเครื่องอยู่ในขณะนี้')}
+              {t('Another operator is controlling the machine', 'ตอนนี้มีคนควบคุมเครื่องอยู่')}
             </h2>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
               {t(
                 `You are number ${session.queuePosition} in the queue. You can watch live telemetry, but controls are disabled. Control passes to you automatically when the operator finishes or disconnects. You will then need to ARM yourself.`,
-                `คุณอยู่ลำดับที่ ${session.queuePosition} ของคิว ดูข้อมูลสดได้ แต่ปุ่มควบคุมถูกปิดไว้ เมื่อผู้ควบคุมเสร็จหรือหลุดการเชื่อมต่อ สิทธิ์จะส่งต่อให้อัตโนมัติ และคุณต้อง ARM เอง`
+                `คุณอยู่คิวที่ ${session.queuePosition} ดูข้อมูลสดได้ แต่กดควบคุมไม่ได้ เมื่อคนที่ควบคุมอยู่เลิกหรือหลุดไป ระบบจะส่งต่อให้คุณอัตโนมัติ แล้วคุณต้อง ARM ด้วยตัวเอง`
               )}
             </p>
           </section>
@@ -467,7 +467,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                         {t('3D Motor & Rotor Test Rig', 'แท่นทดสอบมอเตอร์ 3 มิติ (3D Motor Rig)')}
                       </h2>
                       <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
-                        {t('Mirrors the live rotor position and speed.', 'แสดงตำแหน่งและความเร็วโรเตอร์แบบสด')}
+                        {t('Mirrors the live rotor position and speed.', 'แสดงตำแหน่งและความเร็วของโรเตอร์ตอนนี้')}
                       </p>
                     </div>
                     <span className="font-mono tabular-nums text-xs font-semibold text-[#0891B2] dark:text-[#22D3EE] whitespace-nowrap">
@@ -481,7 +481,6 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                       desiredVelocityRadS={sample.desiredVelocityRadS}
                       rotorPositionDeg={sample.rotorPositionDeg}
                       rotorLoads={session.rotorLoads}
-                      bearingCondition={session.bearingCondition}
                       runState={session.runState}
                       isDetached={!session.isController}
                       isDark={isDark}
@@ -491,16 +490,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                   )}
 
                   <div className="text-xs text-[#475569] dark:text-[#94A3B8]">
-                    Load Setting #{session.loadSettingId} · Bearing:{' '}
-                    <strong
-                      className={
-                        session.bearingCondition === 'broken'
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-emerald-700 dark:text-emerald-400'
-                      }
-                    >
-                      {session.bearingCondition === 'broken' ? 'Broken' : 'Good'}
-                    </strong>
+                    Load Setting #{session.loadSettingId}
                   </div>
                 </div>
 
@@ -549,13 +539,13 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                         className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#0891B2] hover:bg-[#0E7490] disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                        <span>{t('Run Profile', 'RUN โปรไฟล์')}</span>
+                        <span>{t('Run Profile', 'รันโปรไฟล์')}</span>
                       </button>
                     </div>
                     <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
                       {t(
                         'ARM and RUN each ask for confirmation. STOP is always available at the top of the page.',
-                        'ARM และ RUN ต้องยืนยันทุกครั้ง ปุ่ม STOP อยู่ด้านบนของหน้าตลอดเวลา'
+                        'ARM และ RUN ต้องกดยืนยันทุกครั้ง ปุ่ม STOP อยู่ด้านบนสุดของหน้าเสมอ'
                       )}
                     </p>
                   </div>
@@ -671,7 +661,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                         {t('2D Rotor Rig & 12-Slot Setup', 'ผังโรเตอร์ 2 มิติ (2D Rotor Rig)')}
                       </h2>
                       <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
-                        {t('Read from the machine. Load editing is not part of this console.', 'อ่านค่าจากเครื่องจักร (ไม่รองรับการแก้ไขในคอนโซลนี้)')}
+                        {t('Read from the machine. Load editing is not part of this console.', 'อ่านค่ามาจากเครื่อง แก้ไขในหน้านี้ไม่ได้')}
                       </p>
                     </div>
                   </div>
@@ -680,9 +670,6 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                     rotorPositionDeg={sample.rotorPositionDeg}
                     selectedSlotId={0}
                     onSelectSlot={() => {}}
-                    bearingCondition={session.bearingCondition}
-                    onToggleBearing={() => {}}
-                    canEdit={false}
                     language={language}
                   />
                 </div>
@@ -726,7 +713,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                   <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
                     {t(
                       'Select a stored profile, ARM, then run it. Profiles are read from the machine and cannot be edited here.',
-                      'เลือกโปรไฟล์ → ARM → RUN โปรไฟล์อ่านจากเครื่องจักรและแก้ไขไม่ได้ที่นี่'
+                      'เลือกโปรไฟล์ แล้ว ARM แล้วรัน โปรไฟล์อ่านมาจากเครื่อง แก้ไขที่นี่ไม่ได้'
                     )}
                   </p>
                 </div>
@@ -737,13 +724,13 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#0891B2] hover:bg-[#0E7490] disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5" />
-                  <span>{t('Run Profile', 'RUN โปรไฟล์')}</span>
+                  <span>{t('Run Profile', 'รันโปรไฟล์')}</span>
                 </button>
               </div>
 
               {session.profiles.length === 0 && (
                 <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
-                  {t('No profiles received from the machine yet.', 'ยังไม่ได้รับโปรไฟล์จากเครื่องจักร')}
+                  {t('No profiles received from the machine yet.', 'ยังไม่มีโปรไฟล์จากเครื่อง')}
                 </p>
               )}
 
@@ -792,7 +779,7 @@ export const LiveDashboardPage: React.FC<LiveDashboardPageProps> = ({
                   {t('Activity Log', 'บันทึกการทำงาน')}
                 </h2>
                 <span className="font-mono text-[11px] text-[#475569] dark:text-[#94A3B8]">
-                  {t('this browser session', 'เฉพาะเซสชันของเบราว์เซอร์นี้')}
+                  {t('this browser session', 'เฉพาะเบราว์เซอร์นี้')}
                 </span>
               </div>
               <div className="h-[420px] overflow-y-auto rounded-lg bg-[#0F172A] text-[#E2E8F0] p-3 font-mono text-[11px] space-y-2">

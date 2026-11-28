@@ -53,7 +53,6 @@ export interface TelemetrySampleRow {
   derivativeTerm: number;
   state: RunState;
   faults: number;
-  bearingCondition: 'good' | 'broken';
 }
 
 export interface ProtocolLogEntry {

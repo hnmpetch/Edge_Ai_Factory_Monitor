@@ -43,7 +43,6 @@ const IDLE_SAMPLE: TelemetrySampleRow = {
   derivativeTerm: 0,
   state: 'DISARMED',
   faults: 0,
-  bearingCondition: 'good',
 };
 
 export type LinkState = 'connecting' | 'open' | 'closed';
@@ -53,7 +52,7 @@ export interface CommandResult {
   message: string;
 }
 
-function toRow(s: TelemetrySample, broken: boolean): TelemetrySampleRow {
+function toRow(s: TelemetrySample): TelemetrySampleRow {
   return {
     timestampUs: s.timestampUs,
     desiredVelocityRadS: s.desiredVelocityRadS,
@@ -70,7 +69,6 @@ function toRow(s: TelemetrySample, broken: boolean): TelemetrySampleRow {
     derivativeTerm: s.dTerm,
     state: runStateName(s.state),
     faults: s.faults,
-    bearingCondition: broken ? 'broken' : 'good',
   };
 }
 
@@ -161,7 +159,7 @@ export function useMachineSession() {
           setRig(message.rig);
           break;
         case 'telemetry': {
-          const row = toRow(message.sample, rigRef.current?.brokenBearing ?? false);
+          const row = toRow(message.sample);
           latestRef.current = row;
           profileIdRef.current = message.sample.profileId;
           const buffer = bufferRef.current;
@@ -299,7 +297,6 @@ export function useMachineSession() {
     runtimeProfileId,
     rotorLoads,
     loadSettingId: rig?.settingId ?? 0,
-    bearingCondition: (rig?.brokenBearing ? 'broken' : 'good') as 'good' | 'broken',
     protocolLogs,
     arm: () => command('arm'),
     run: () => command('run'),

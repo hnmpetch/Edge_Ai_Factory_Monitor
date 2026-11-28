@@ -84,7 +84,6 @@ declare module '@modulemore/mocking-machine-api' {
     getSettings(options?: {timeoutMs?: number}): Promise<RawSettings>;
     getProfiles(options?: {settleMs?: number}): Promise<RawProfile[]>;
     getLoadConfiguration(options?: {timeoutMs?: number}): Promise<{settingId: number; loads: Array<{slotId: number; positionDeg: number; strength: number}>}>;
-    getBearingConfiguration(options?: {timeoutMs?: number}): Promise<{settingId: number; brokenBearing: boolean}>;
     startStream(): Promise<unknown>;
     stopStream(): Promise<unknown>;
     arm(options?: {timeoutMs?: number}): Promise<unknown>;
