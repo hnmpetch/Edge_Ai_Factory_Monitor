@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #E2E8F0;
+    color: #0F172A;
+  }
+
+  html.dark {
+    background-color: #0B1120;
+    color: #F1F5F9;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* PrimeVue Sakai subtle card elevation & crisp border */
+.sakai-card {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  box-shadow: 0 3px 5px rgba(15, 23, 42, 0.02), 0 0 2px rgba(15, 23, 42, 0.05), 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.dark .sakai-card {
+  background-color: #111827;
+  border-color: #1E293B;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), 0 0 1px rgba(148, 163, 184, 0.12);
+}
+
+.sakai-surface {
+  background-color: #F1F5F9;
+}
+
+.dark .sakai-surface {
+  background-color: #1E293B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
